@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - Smart Attendance System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    .dashboard-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .dashboard-box {
+      background-color: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      flex: 1 1 300px;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .dashboard-box h5 {
+      margin-top: 0;
+      color: #333;
+    }
+
+    .dashboard-box p {
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      margin-top: 10px;
+      text-decoration: none;
+      border-radius: 5px;
+      color: white;
+      background-color: #007bff;
+    }
+
+    .btn-danger {
+      background-color: #dc3545;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="brand">Admin Panel</div>
+    <div>Welcome</div>
+  </div>
+
+  <!-- Container -->
+  <div class="container">
+    <h2>Smart Attendance and Leave Management</h2>
+
+    <!-- Dashboard Buttons -->
+    <div class="dashboard-grid">
+      <div class="dashboard-box">
+        <h5>Manage Students</h5>
+        <p>Add, Edit, or Remove Student Records.</p>
+        <a href="manage_students.html" class="btn">Go</a>
+      </div>
+
+      <div class="dashboard-box">
+        <h5>Manage Teachers</h5>
+        <p>Add or Update Teacher Records.</p>
+        <a href="manage_teachers.html" class="btn">Go</a>
+      </div>
+
+      <div class="dashboard-box">
+        <h5>View Attendance Reports</h5>
+        <p>View or Export Reports.</p>
+        <a href="attendance_reports.jsp" class="btn">Go</a>
+      </div>
+
+      <div class="dashboard-box">
+        <h5>Logout</h5>
+        <p>Securely logout of the admin portal.</p>
+        <a href="index.html" class="btn btn-danger">Logout</a>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

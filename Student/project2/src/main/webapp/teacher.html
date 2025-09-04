@@ -1,0 +1,200 @@
+<!--Servlets is not created for this html. This html is used for the teachers 
+When the teacher login to the website it is the interface for that-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    header {
+      background-color: #003366;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #005599;
+      overflow: hidden;
+    }
+
+    nav a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #0099cc;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #003366;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .form-section {
+      background-color: white;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .submit-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007744;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #005533;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Teacher Dashboard</h1>
+</header>
+
+<nav>
+  <a href="#attendance">Mark Attendance</a>
+  <a href="#leave">Leave Requests</a>
+  <a href="#add-student">Add Student</a>
+  <a href="index.html">Logout</a>
+</nav>
+
+<div class="container">
+
+  <!-- Mark Attendance Section -->
+  <div id="attendance" class="form-section">
+    <h2>Mark Attendance</h2>
+    <form method="POST" action="MarkAttendanceServlet">
+      <label for="att-date">Date:</label>
+      <input type="date" id="att-date" name="date" required>
+
+      <table style="width:100%; margin-top:20px; border-collapse:collapse;" border="1">
+        <thead style="background-color: #eee;">
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Present</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ST001</td>
+            <td>Alice</td>
+            <td><input type="checkbox" name="attendance_ST001" value="present" checked></td>
+          </tr>
+          <tr>
+            <td>ST002</td>
+            <td>Bob</td>
+            <td><input type="checkbox" name="attendance_ST002" value="present" checked></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="submit" class="submit-btn">Submit Attendance</button>
+    </form>
+  </div>
+
+  <!-- Leave Requests Section -->
+  <div id="leave" class="form-section">
+    <h2>Leave Requests</h2>
+    <table style="width:100%; border-collapse:collapse;" border="1">
+      <thead style="background-color: #eee;">
+        <tr>
+          <th>Student ID</th>
+          <th>Name</th>
+          <th>Dates</th>
+          <th>Reason</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ST003</td>
+          <td>Charlie</td>
+          <td>2025-05-10 to 2025-05-12</td>
+          <td>Sick</td>
+          <td><span style="color: orange;">Pending</span></td>
+          <td>
+            <button class="submit-btn" style="background-color: green;">Approve</button>
+            <button class="submit-btn" style="background-color: red;">Reject</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Add Student Form -->
+  <div id="add-student" class="form-section">
+    <h2>Add Student Details</h2>
+    <form method="POST" action="AddStudentServlet">
+      <label for="studentId">Student ID:</label>
+      <input type="text" id="studentId" name="studentId" required>
+
+      <label for="studentName">Student Name:</label>
+      <input type="text" id="studentName" name="studentName" required>
+
+      <label for="studentClass">Class:</label>
+      <input type="text" id="studentClass" name="studentClass" required>
+
+      <label for="studentEmail">Email:</label>
+      <input type="email" id="studentEmail" name="studentEmail" required>
+
+      <button type="submit" class="submit-btn">Add Student</button>
+    </form>
+  </div>
+
+</div>
+
+</body>
+</html>
